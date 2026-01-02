@@ -1,0 +1,68 @@
+// -*- mode:c++;tab-width:2;indent-tabs-mode:t;show-trailing-whitespace:t;rm-trailing-spaces:t -*-
+// vi: set ts=2 noet:
+//
+// (c) Copyright Rosetta Commons Member Institutions.
+// (c) This file is part of the Rosetta software suite and is made available under license.
+// (c) The Rosetta software is developed by the contributing members of the Rosetta Commons.
+// (c) For more information, see http://www.rosettacommons.org. Questions about this can be
+// (c) addressed to University of Washington CoMotion, email: license@uw.edu.
+
+/// @file   src/protocols/init/init.SimpleMetricCreators.ihh
+/// @brief  Creator #includes for SimpleMetrics for init
+/// @author Jared Adolf-Bryfogle (jadolfbr@gmail.com)
+
+//ConstraintGeneratorCreator #includes
+#include <core/simple_metrics/SimpleMetricRegistrator.hh>
+#include <core/simple_metrics/SimpleMetricFactory.hh>
+
+#include <core/simple_metrics/simple_metric_creators.hh>
+
+#include <core/simple_metrics/composite_metrics/BestMutationsFromProbabilitiesMetricCreator.hh> // Added by ME, 31.08.2023
+
+#include <core/simple_metrics/per_residue_metrics/LoadedProbabilitiesMetricCreator.hh> // Added by ME, 14 Sept. 2023
+#include <core/simple_metrics/per_residue_metrics/ProbabilityConservationMetricCreator.hh> // Added by ME, 28.08.2023
+
+#include <core/simple_metrics/per_residue_metrics/SidechainNeighborCountMetricCreator.hh>
+#include <core/simple_metrics/per_residue_metrics/CurrentProbabilityMetricCreator.hh> // Added by ME, 25.08.2023
+#include <core/simple_metrics/test_classes_creators.hh>
+
+#include <core/simple_metrics/metrics/AverageProbabilitiesMetricCreator.hh> // Added by ME, 28.08.2023
+#include <core/simple_metrics/metrics/CustomStringValueMetricCreator.hh> //Added by VKM, 28 Sept. 2021.
+#include <core/simple_metrics/metrics/CustomRealValueMetricCreator.hh> //Added by VKM, 28 Jun. 2022.
+#include <core/simple_metrics/metrics/CalculatorMetricCreator.hh>
+#include <core/pack/guidance_scoreterms/sap/SapScoreMetricCreator.hh>
+#include <core/pack/guidance_scoreterms/sap/PerResidueSapScoreMetricCreator.hh>
+
+#include <core/simple_metrics/per_residue_metrics/PerResidueBfactorMetricCreator.hh> // Added by CT 2 Feb 2024
+
+//Simple Metrics in Protocols should go into:
+// protocols/analysis/simple_metrics
+
+#include <protocols/analysis/simple_metrics/ConstraintsMetricCreator.hh> //Added by VKM, 10 May 2021.
+
+#include <protocols/analysis/simple_metrics/SequenceRecoveryMetricCreator.hh>
+
+#include <protocols/analysis/burial_metrics/PolarGroupBurialPyMolStringMetricCreator.hh> //Added by VKM, 22 April 2018.
+
+#include <protocols/cyclic_peptide/PeptideInternalHbondsMetricCreator.hh> //Added by VKM, 19 April 2020.
+
+#include <protocols/drug_design/RDKitMetricCreator.hh>
+
+#include <protocols/esm_perplexity/PseudoPerplexityMetricCreator.hh> // Added by ME 24 December 2022
+#include <protocols/esm_perplexity/PerResidueEsmProbabilitiesMetricCreator.hh> // Added by ME 25 May 23
+
+#include <protocols/filters/FilterValueMetricCreator.hh>
+
+#include <protocols/inverse_folding/MIFSTProbabilitiesMetricCreator.hh> // Added by ME 20 September 2023
+
+#include <protocols/quantum_annealing/InteractionGraphSummaryMetricCreator.hh> //Added by VKM, 5 September 2018.
+
+#include <protocols/pose_sewing/simple_metrics/BlockwisePoseCompMotifMetricCreator.hh>
+#include <protocols/pose_sewing/simple_metrics/BlockwiseShapeCompMetricCreator.hh>
+#include <protocols/pose_sewing/simple_metrics/MinimumInterAlphaDistanceMetricCreator.hh>
+#include <protocols/pose_sewing/simple_metrics/WindowPoseCompMotifMetricCreator.hh>
+
+#include <protocols/protein_mpnn/ProteinMPNNProbabilitiesMetricCreator.hh> // Added by ME, 15 July 2023
+
+#include <protocols/ptm_prediction/PTMPredictionMetricCreator.hh> // Added by ME, 8 December 2022.
+

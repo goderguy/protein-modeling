@@ -1,0 +1,227 @@
+# -*- mode:python;indent-tabs-mode:t;show-trailing-whitespace:t; -*-
+#
+#
+# Project settings for rosetta sources
+# (c) Copyright Rosetta Commons Member Institutions.
+# (c) This file is part of the Rosetta software suite and is made available under license.
+# (c) The Rosetta software is developed by the contributing members of the Rosetta Commons.
+# (c) For more information, see http://www.rosettacommons.org. Questions about this can be
+# (c) addressed to University of Washington CoMotion, email: license@uw.edu.
+
+########### KEEP DIRECTORIES AND FILES IN ALPHABETICAL ORDER ###########
+
+sources = {
+	"devel": [
+		"init",
+                #"init.release",
+	],
+	"devel/cartesian_frags": [
+		"CartesianFragment",
+		"DNA_FragLib",
+		"dna_util",
+		"SafeID",
+	],
+	"devel/coupled_sidechains": [
+		"CoupledSidechainProtocol2",
+	],
+	"devel/cstEnergyBalance": [
+		"minimalCstRelaxUtil",
+	],
+	"devel/denovo_design": [
+		"ConnectJumps",
+		"DumpStatsSS",
+		"ParametricSheet",
+		"RestrictRegion",
+	],
+	"devel/denovo_design/calculators": [
+		"ResidueCentralityCalculator",
+	],
+	"devel/denovo_design/filters": [
+		"CoreResiduesPerElementFilter",
+		"FoldabilityFilter",
+	],
+	"devel/denovo_design/scoring": [
+		"SideChainNeighborsEnergy",
+	],
+	"devel/denovo_design/task_operations": [
+		"DesignBySecondaryStructure",
+		"HighestEnergyRegion",
+	],
+	"devel/denovo_protein_design": [
+		"CreateStartingStructureMover",
+		"DesignRelaxMover",
+		"SequenceFitnessMover",
+		"SSClass",
+		"util",
+	],
+	"devel/dna": [
+		"base_movers",
+		"ProteinDNA_Relax",
+		"protocols",
+		"relax_util",
+		"MotifLoopBuild",
+		"util_motif_loop",
+		"util",
+	],
+	"devel/domain_assembly": [
+		"domain_assembly",
+		"domain_assembly_setup",
+		"DomainAssemblyMover",
+		"DomainAssemblyReader",
+		"RedesignDomainAssemblyMover",
+		"DomainAssemblyJobInputter",
+	],
+	"devel/domain_insertion": [
+		"FusePosesNtoCMover",
+		"InsertionSiteTestMover",
+	],
+	"devel/enzdes": [
+		"DesignSilentStruct",
+		"EnzdesRemodelProtocol",
+	],
+	"devel/fold_from_loops": [
+		"FoldFromLoops_functions",
+		"FoldFromLoopsMover",
+	],
+	#"devel/integrated_loop": [
+	#	"CcdCloseMover",
+	#	"LoopManager",
+	#	"LoopModeler",
+	#],
+	"devel/inv_kin_lig_loop_design": [
+		"Cloner",
+		"Fragment",
+		"Ints",
+		"JumpManager",
+		"Loop",
+		"Mover",
+		"Protocol",
+		"ResID",
+	],
+	"devel/loop_creation": [
+		"AddLoopResidues",
+		"CartminLoopCloser",
+		"CCDLoopCloser",
+		"FragmentLoopInserter",
+		"IterativeLoophashLoopInserter",
+		#"KICLoopCloser",
+		"LoopCreationMover",
+		"LoopCloser",
+		"LoophashLoopInserter",
+		"LoopInserter",
+	],
+	"devel/loop_extend": [
+		"LoopExtendMover",
+	],
+	"devel/loop_grids": [
+		"LoopGrid",
+	],
+	"devel/loophash_loopclosure": [
+		"LoopHashLoopClosureMover",
+	],
+        "devel/matdes" : [
+        "Symmetrizer",
+        "SymmetrizerSampler",
+        "GenericSymmetricSampler",
+        "StoreQuasiSymmetricTaskMover",
+        ],
+	"devel/metal_interface": [
+		#"ZincHeterodimerMover",
+		#"AddZincSiteConstraints",
+		#"DualMonteCarlo",
+		#"FindClosestAtom",
+		#"MatchGrafter",
+		#"MetalSiteResidue",
+		#"ZincSiteFinder",
+	],
+	"devel/mmt_msd": [
+		"MMTDriver",
+		"MMTOffRotamerPackingJob",
+		"MMTPackingJob",
+		"MMTMinPackingJob",
+		"MMTReceiver",
+	],
+	"devel/optest": [
+		"A",
+		"B1",
+		"B2",
+		"C1",
+		"C2",
+	],
+        "devel/replica_docking": [
+               "AddEncounterConstraintMover",
+        #       "FrozenSidechainsMover",
+               "FnatFilter",
+               "IrmsdFilter",
+               "CaIrmsdFilter",
+               "InteractionScoreFilter",
+               "LrmsdFilter",
+               "FnonnatFilter",
+	       "WrapFilterAsEvaluator",
+	       "WrapFilterAsEvaluatorCreator",
+               "ModulatedMover",
+               "TempInterpolator",
+               #"ThermodynamicRigidBodyMover", # renamed to UnbiasedRigidBodyMover
+               "TempInterpolatorFactory",
+               "TempWeightedMetropolisHastingsMover",
+	       "UnbiasedRigidBodyMover",
+        ],
+	"devel/residual_dipolar_coupling": [
+		"RDC_energies",
+		"RDC_main",
+	],
+
+	"devel/scientific_tests": [
+		"PDBDiagnosticMover",
+	],
+      
+	#"devel/ssrbrelax": [
+	#	"SSRbClass",
+	#	"SSrbrelax",
+	#],
+	"devel/znhash": [
+		"ZnHash",
+		"SymmZnMoversAndTaskOps",
+	],
+	#"path_rover": [
+	#	"pathrover_DOFs_manager",
+	#],
+}
+include_path = [
+]
+library_path = [
+]
+libraries = [
+]
+subprojects = [
+	"protocols.8",
+	"protocols.7",
+	"protocols_e.6",
+	"protocols_d.6",
+	"protocols_c.6",
+	"protocols_b.6",
+	"protocols_a.6",
+	"protocols_h.5",
+	"protocols_g.5",
+	"protocols_f.5",
+	"protocols_e.5",
+	"protocols_d.5",
+	"protocols_c.5",
+	"protocols_b.5",
+	"protocols_a.5",
+	"protocols.4",
+	"protocols.3",
+	"protocols_b.2",
+	"protocols_a.2",
+	"protocols.1",
+	"core.6",
+	"core.5",
+	"core.4",
+	"core.3",
+	"core.2",
+	"core.1",
+	"basic",
+	"numeric",
+	"utility",
+	"ObjexxFCL",
+]

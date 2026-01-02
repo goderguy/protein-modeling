@@ -1,0 +1,29 @@
+#!/bin/bash
+#http://redsymbol.net/articles/unofficial-bash-strict-mode/
+
+set -euo pipefail
+IFS=$'\n\t'
+
+# Update current HEAD to use branch pointer, if possible 
+
+# clone-by-sha leaves working directory in detached head state, even though
+# we're building a "branch". Resolves issues with "version.py" marking the
+# current branch as HEAD during development builds by creating a local branch
+# pointer.
+
+set -x 
+
+if [[ ! -z "${BUILDKITE_BRANCH:-}" ]]; then
+  set +e
+  CURRENT_TAG=$( git describe --tags --exact)
+  set -e
+
+  if [ "${BUILDKITE_BRANCH:-}" = "${CURRENT_TAG}" ]; then
+      # Currently detached on the target tag
+      exit 0
+  fi
+
+  # Convert the current detached-HEAD to a branch ref with the given buildkite branch name
+  # -B to force reset a local ref if it exists
+  git checkout -B "${BUILDKITE_BRANCH}"
+fi

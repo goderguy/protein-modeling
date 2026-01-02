@@ -1,0 +1,85 @@
+# -*- mode:python;indent-tabs-mode:nil;show-trailing-whitespace:t; -*-
+#
+# Project settings for devel tests.
+# (c) Copyright Rosetta Commons Member Institutions.
+# (c) This file is part of the Rosetta software suite and is made available under license.
+# (c) The Rosetta software is developed by the contributing members of the Rosetta Commons.
+# (c) For more information, see http://www.rosettacommons.org. Questions about this can be
+# (c) addressed to University of Washington CoMotion, email: license@uw.edu.
+
+########### KEEP DIRECTORIES AND FILES IN ALPHABETICAL ORDER ###########
+
+sources = {
+	"init" : [
+		"filter_creators",
+		"mover_creators",
+	],
+	"denovo_design" : [
+		"BuildBetaSheet",
+		"CoreResiduesPerElementFilter",
+		"FoldabilityFilter",
+	],
+	"mmt_msd" : [
+		"MMTMinPackingJob",
+		"MMTDriver",
+		"MMTReceiver",
+	],
+	"znhash" : [
+		"ZnHash",
+	],
+
+}
+
+include_path = [ "#external/cxxtest", "#" ]
+library_path = []
+libraries    = ["devel",
+"protocols.8",
+"protocols.7",
+"protocols_e.6",
+"protocols_d.6",
+"protocols_c.6",
+"protocols_b.6",
+"protocols_a.6",
+"protocols_h.5",
+"protocols_g.5",
+"protocols_f.5",
+"protocols_e.5",
+"protocols_d.5",
+"protocols_c.5",
+"protocols_b.5",
+"protocols_a.5",
+"protocols.4",
+"protocols.3",
+"protocols_b.2",
+"protocols_a.2",
+"protocols.1",
+"core.6",
+"core.5",
+"core.4",
+"core.3",
+"core.2",
+"core.1",
+"basic",
+"numeric",
+"utility",
+"ObjexxFCL",
+]
+subprojects  = []
+testinputfiles = [
+    "denovo_design/cat_residues.pdb",
+    "denovo_design/D2I.params",
+    "denovo_design/test_foldability.pdb",
+    "denovo_design/test_input.pdb",
+    "denovo_design/C5_Z.sym",
+    "znhash/1EER_A.pdb",
+    "znhash/1EER_cn4_0043.pdb",
+    "znhash/match_cst_pairs.txt",
+    "znhash/UM_1_H5E11_95_1EER_A_ZNX_1.pdb",
+    "znhash/UM_39_H104D100_28_1EER_A_ZNX_1.pdb",
+    "znhash/UM_50_H14E10_32_1EER_A_ZNX_1.pdb",
+    "znhash/UM_26_H100D103_1_1EER_A_ZNX_1.pdb",
+    "znhash/UM_41_H13E17_3_1EER_A_ZNX_1.pdb",
+    "znhash/ZNX.cst",
+    "znhash/ZNX.params",
+    "znhash/ZNX_1H_2DE.cst",
+]
