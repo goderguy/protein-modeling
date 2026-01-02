@@ -82,17 +82,10 @@ def git_sync(commit_message: str = None, silent: bool = False) -> bool:
         return False
     log("[git_sync] Committed successfully.")
     
-    # Step 4: Set remote URL with token
-    auth_url = f"https://{GITHUB_PAT}@{REPO_URL}"
-    run_cmd(["git", "remote", "set-url", "origin", auth_url], repo_dir)
-    
-    # Step 5: Push
+    # Step 4: Push with embedded credentials
     log("[git_sync] Pushing to GitHub...")
-    code, stdout, stderr = run_cmd(["git", "push", "origin", "main"], repo_dir)
-    
-    # Step 6: Clean up token from URL (security)
-    clean_url = f"https://{REPO_URL}"
-    run_cmd(["git", "remote", "set-url", "origin", clean_url], repo_dir)
+    auth_url = f"https://{GITHUB_PAT}@{REPO_URL}"
+    code, stdout, stderr = run_cmd(["git", "push", auth_url, "main"], repo_dir)
     
     if code != 0:
         log(f"[git_sync] Error pushing: {stderr}")
