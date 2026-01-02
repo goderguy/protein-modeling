@@ -1,0 +1,26 @@
+======================================================================
+VHH SEQUENCE ANNOTATION REPORT
+Name: 3E12
+Chain Type: H
+Numbering Scheme: IMGT
+======================================================================
+
+REGION BREAKDOWN:
+--------------------------------------------------
+FR1    (IMGT   1- 26): EVQLVESGGGLVQPGGSLRLSCVVS [25 aa]
+CDR1   (IMGT  27- 38): GFTLEDYA [8 aa]
+FR2    (IMGT  39- 55): IGWFRQAPGKGREWVSA [17 aa]
+CDR2   (IMGT  56- 65): IDSGGST [7 aa]
+FR3    (IMGT  66-104): YYADSLKGRFTISRDNSKNTLYLQMNSLRAEDTAVYFC [38 aa]
+CDR3   (IMGT 105-117): NAYRFRDY [8 aa]
+FR4    (IMGT 118-128): WGQGTLVTVSS [11 aa]
+--------------------------------------------------
+Total annotated length: 114 aa
+
+CDR SEQUENCES:
+--------------------------------------------------
+CDR1: GFTLEDYA (8 aa)
+CDR2: IDSGGST (7 aa)
+CDR3: NAYRFRDY (8 aa)
+
+======================================================================

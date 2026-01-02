@@ -18,14 +18,13 @@ from typing import Dict, List, Optional, Tuple
 
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-from matplotlib.colors import to_rgba
 import numpy as np
 
 try:
-    from abnumber import Chain
+    from anarcii import Anarcii
 except ImportError:
-    print("ERROR: abnumber is not installed.")
-    print("Install with: pip install abnumber")
+    print("ERROR: anarcii is not installed.")
+    print("Install with: pip install anarcii")
     sys.exit(1)
 
 
@@ -101,6 +100,14 @@ def read_fasta(fasta_path: str) -> List[Tuple[str, str]]:
     return sequences
 
 
+def get_region_for_position(imgt_num: int) -> str:
+    """Determine which region an IMGT position belongs to."""
+    for region_name, (start, end) in IMGT_REGIONS.items():
+        if start <= imgt_num <= end:
+            return region_name
+    return 'Unknown'
+
+
 def annotate_vhh(sequence: str, name: str = "VHH") -> Dict:
     """
     Annotate a VHH sequence with IMGT numbering.
@@ -122,37 +129,50 @@ def annotate_vhh(sequence: str, name: str = "VHH") -> Dict:
     print(f"Sequence length: {len(cleaned_seq)} amino acids")
     print(f"{'='*60}")
     
-    # Use abnumber to apply IMGT numbering
-    try:
-        chain = Chain(cleaned_seq, scheme='imgt')
-    except Exception as e:
-        raise ValueError(f"Could not number sequence: {e}")
+    # Use anarcii to apply IMGT numbering
+    anarci = Anarcii(seq_type='antibody', verbose=False)
+    results = anarci.number([(name, cleaned_seq)])
     
-    # Extract regions
+    if name not in results:
+        raise ValueError(f"Could not number sequence: No result returned")
+    
+    result = results[name]
+    
+    if result['error']:
+        raise ValueError(f"Could not number sequence: {result['error']}")
+    
+    numbering = result['numbering']
+    chain_type = result['chain_type']
+    
+    print(f"Chain type detected: {chain_type}")
+    print(f"Numbering scheme: {result['scheme']}")
+    
+    # Extract regions from numbering
     regions = {
-        'FR1': chain.fr1_seq if chain.fr1_seq else '',
-        'CDR1': chain.cdr1_seq if chain.cdr1_seq else '',
-        'FR2': chain.fr2_seq if chain.fr2_seq else '',
-        'CDR2': chain.cdr2_seq if chain.cdr2_seq else '',
-        'FR3': chain.fr3_seq if chain.fr3_seq else '',
-        'CDR3': chain.cdr3_seq if chain.cdr3_seq else '',
-        'FR4': chain.fr4_seq if chain.fr4_seq else '',
+        'FR1': [],
+        'CDR1': [],
+        'FR2': [],
+        'CDR2': [],
+        'FR3': [],
+        'CDR3': [],
+        'FR4': [],
     }
     
-    # Get the full numbered sequence with positions
     numbered_seq = []
     region_assignments = []
     
-    for pos, aa in chain:
-        imgt_num = pos.number
-        # Determine which region this position belongs to
-        region = None
-        for reg_name, (start, end) in IMGT_REGIONS.items():
-            if start <= imgt_num <= end:
-                region = reg_name
-                break
-        numbered_seq.append((imgt_num, pos.letter if pos.letter else '', aa))
-        region_assignments.append(region if region else 'Unknown')
+    for (pos_num, insertion), aa in numbering:
+        if aa == '-':  # Skip gaps
+            continue
+        
+        region = get_region_for_position(pos_num)
+        regions[region].append(aa)
+        numbered_seq.append((pos_num, insertion.strip(), aa))
+        region_assignments.append(region)
+    
+    # Convert lists to strings
+    for region_name in regions:
+        regions[region_name] = ''.join(regions[region_name])
     
     # Print annotation summary
     print("\n--- Region Summary (IMGT Numbering) ---")
@@ -160,7 +180,8 @@ def annotate_vhh(sequence: str, name: str = "VHH") -> Dict:
     for region_name in ['FR1', 'CDR1', 'FR2', 'CDR2', 'FR3', 'CDR3', 'FR4']:
         seq = regions[region_name]
         if seq:
-            print(f"{region_name:6} ({IMGT_REGIONS[region_name][0]:3}-{IMGT_REGIONS[region_name][1]:3}): {seq} [{len(seq)} aa]")
+            start, end = IMGT_REGIONS[region_name]
+            print(f"{region_name:6} (IMGT {start:3}-{end:3}): {seq} [{len(seq)} aa]")
             total_len += len(seq)
     print(f"\nTotal annotated: {total_len} aa")
     
@@ -177,7 +198,8 @@ def annotate_vhh(sequence: str, name: str = "VHH") -> Dict:
         'regions': regions,
         'numbered_sequence': numbered_seq,
         'region_assignments': region_assignments,
-        'chain': chain,
+        'chain_type': chain_type,
+        'numbering': numbering,
     }
 
 
@@ -330,7 +352,8 @@ def create_visualization(annotation: Dict, output_path: Optional[str] = None,
                 color='#cccccc', ha='center', va='bottom',
                 bbox=dict(boxstyle='round', facecolor='#16213e', edgecolor='#333355'))
     
-    plt.tight_layout(rect=[0, 0.05, 1, 0.93])
+    # Skip tight_layout for custom axes positioning
+    # plt.tight_layout(rect=[0, 0.05, 1, 0.93])
     
     # Save if output path provided
     if output_path:
@@ -350,11 +373,13 @@ def print_annotation_report(annotation: Dict) -> str:
     """Generate a text report of the annotation."""
     regions = annotation['regions']
     name = annotation['name']
+    chain_type = annotation.get('chain_type', 'Unknown')
     
     lines = [
         "=" * 70,
         f"VHH SEQUENCE ANNOTATION REPORT",
         f"Name: {name}",
+        f"Chain Type: {chain_type}",
         f"Numbering Scheme: IMGT",
         "=" * 70,
         "",
@@ -467,9 +492,10 @@ Examples:
                 
         except Exception as e:
             print(f"Error processing {name}: {e}")
+            import traceback
+            traceback.print_exc()
             continue
 
 
 if __name__ == '__main__':
     main()
-
