@@ -1,0 +1,12 @@
+<ResourceDefinitions>
+
+  <ResourceLocators>
+    <DatabaseResourceLocator name="symmetry_definitions" database_mode="sqlite3" database_name="rosetta_inputs.db3" sql_command="SELECT symmdef_file FROM symmetry_definitions WHERE pdb_code = ?;"/>
+  </ResourceLocators>
+
+  <Resources>
+    <Resource name="1xu1FH_D_symmdef" locator="symmetry_definitions" input_id="1xu1FH_D">
+      <SymmData/>
+    </Resource>
+  </Resources>
+</ResourceDefinitions>

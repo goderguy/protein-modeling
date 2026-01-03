@@ -1,0 +1,21 @@
+<ROSETTASCRIPTS>
+	<TASKOPERATIONS>
+		<ReadResfile name="RRF"/>
+		<OperateOnCertainResidues name="fixDNA">
+			<ResidueHasProperty property="DNA"/>
+			<PreventRepackingRLT/>
+		</OperateOnCertainResidues>
+	</TASKOPERATIONS>
+	<SCOREFXNS>
+		<ScoreFunction name="DNA" weights="dna"/>
+	</SCOREFXNS>
+	<MOVERS>
+		<ConstraintSetMover name="cstloader" cst_file="constraints"/>
+		<PackRotamersMover name="packrot" scorefxn="DNA" task_operations="RRF,fixDNA"/>
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover_name="cstloader"/>
+		<Add mover_name="packrot"/>
+	</PROTOCOLS>
+
+</ROSETTASCRIPTS>

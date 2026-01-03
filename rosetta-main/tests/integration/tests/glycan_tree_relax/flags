@@ -1,0 +1,12 @@
+-include_sugars
+-write_pdb_link_records
+-ex1
+-ex2
+-use_input_sc
+-overwrite
+
+#Short for integration test.  Typically, you will want 10-25 (25 being the default).  25 takes about 1 minute/ per (man5) glycan/ per structure.
+-glycan_sampler_rounds 1
+#keep using talaris... I don't know why but this app slow downs quite a lot with ref2015
+-restore_talaris_behavior 
+-score:weights talaris2014.wts

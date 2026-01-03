@@ -1,0 +1,10 @@
+-ignore_unrecognized_res
+-overwrite
+-s ../../tests/make_symmdef_file/inputs/1xu1FH_D.pdb
+-inout
+ -dbms:database_name structures.db3
+-out
+ -use_database
+ -no_nstruct_label
+-mute core.conformation
+-mute core.pack

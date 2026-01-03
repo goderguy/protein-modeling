@@ -1,0 +1,6 @@
+-s input/S_1029.pdb
+-nooutput
+-relax:quick
+-mute core.util.prof ## dont show timing info
+-mute core.io.database
+-out:file:silent default.out

@@ -1,0 +1,10 @@
+#-s peptoid_link.pdb
+-s peptoid.pdb
+
+-cyclization::chains_to_cyclize 1
+-cyclization::num_min_rebuild 10
+-cyclization::add_constraints true
+
+-score:weights mm_std
+
+-out:suffix _cyclize_peptoid

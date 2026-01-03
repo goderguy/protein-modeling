@@ -1,0 +1,7 @@
+-in:file:s 1AFO_A.pdb
+-mp:setup:spanfiles 1AFO_A.span
+-ignore_unrecognized_res
+-score:weights mpframework_fa_2007
+-restore_talaris_behavior
+-restore_lazaridis_imm_behavior true
+-mp:scoring:hbond true 

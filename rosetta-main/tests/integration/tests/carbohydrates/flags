@@ -1,0 +1,8 @@
+-include_sugars
+-include_lipids
+-alternate_3_letter_codes pdb_sugar
+-write_pdb_link_records
+-mute all
+-unmute core.chemical.carbohydrates
+#-out:levels core.chemical:500
+-glycam_pdb_format

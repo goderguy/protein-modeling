@@ -1,0 +1,15 @@
+-include_sugars
+-write_pdb_link_records
+-mute all
+-unmute core.enzymes
+-unmute protocols.enzymatic_movers
+-enzymes:species h_sapiens
+-enzymes:enzyme OGT
+-enzymes:efficiency 0.33
+-s input/PVTSNAFUWASHERE.pdb
+-overwrite
+-nstruct 5
+-out:prefix output/O-linked/
+-out:pdb
+#-out:levels core.enzymes:500
+#-out:levels protocols.enzymatic_movers:500

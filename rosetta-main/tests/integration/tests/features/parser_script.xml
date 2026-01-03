@@ -1,0 +1,73 @@
+<ROSETTASCRIPTS>
+	<SCOREFXNS>
+		<ScoreFunction name="s" weights="score12_w_corrections">
+			<Set decompose_bb_hb_into_pair_energies="1"/>
+		</ScoreFunction>	
+	</SCOREFXNS>
+	<TASKOPERATIONS>
+		<ReadResfileFromDB name="all" database_name="resfiles.db3" database_mode="sqlite3" database_table="resfiles" selection_tag="%%resfile_from_db_select_tag%%"/>
+	</TASKOPERATIONS>
+	<MOVERS>
+		<SavePoseMover name="init_struct" reference_name="init_struct"/>
+		<ReportToDB name="features_reporter" database_name="features_IntegrationTest.db3" batch_description="Test the whole feature generation code stack." task_operations="all">
+			Meta
+			<PoseCommentsFeatures/>
+
+			Chemical
+			<AtomTypesFeatures/>
+
+			One-Body
+			<ResidueFeatures/>
+			<BetaTurnDetectionFeatures/>
+			<ProteinBackboneTorsionAngleFeatures/>
+			<ProteinResidueConformationFeatures/>
+			<ResidueBurialFeatures/>
+			<ResidueSecondaryStructureFeatures/>
+			<SecondaryStructureSegmentFeatures/>
+			<SmotifFeatures/> 
+
+			Two-Body
+			<AtomAtomPairFeatures min_dist="0" max_dist="3" nbins="2"/>
+			<HBondFeatures scorefxn="s" definition_type="AHdist" definition_threshold="1.8"/>
+			<ChargeChargeFeatures/>
+			<LoopAnchorFeatures min_loop_length="5" max_loop_length="7"/>
+			<OrbitalsFeatures/>
+			<ProteinBackboneAtomAtomPairFeatures/>
+			<SaltBridgeFeatures/>
+
+			Multi-Body
+			<GeometricSolvationFeatures/>
+			<HelixBundleFeatures/>
+			<PairFeatures/>
+			<PoseConformationFeatures/>
+			<RadiusOfGyrationFeatures/>
+
+			Multi-Structure
+			<ProteinRMSDFeatures reference_name="init_struct"/>
+			<RotamerRecoveryFeatures scorefxn="s" protocol="RRProtocolRTMin" comparer="RRComparerAutomorphicRMSD"/>
+			<SandwichFeatures/>
+			<StrandBundleFeatures/>
+
+			Energy-Function
+			<HBondParameterFeatures scorefxn="s"/>
+			<ScoreTypeFeatures/>
+			<ResidueScoresFeatures scorefxn="s"/>
+			<ResidueTotalScoresFeatures scorefxn="s"/>
+			<StructureScoresFeatures scorefxn="s"/>
+			<ScoreFunctionFeatures scorefxn="s"/>
+
+			Experimental
+			<PdbDataFeatures/>
+
+    </ReportToDB>
+    <TrajectoryReportToDB name="trajectory_features_reporter" database_name="features_IntegrationTest.db3" batch_description="Test the trajectory report to db mover." task_operations="all" stride="2">
+    </TrajectoryReportToDB>
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover_name="init_struct"/>
+		<Add mover_name="features_reporter"/>
+		<Add mover_name="trajectory_features_reporter"/>
+	</PROTOCOLS>
+
+
+</ROSETTASCRIPTS>

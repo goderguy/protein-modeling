@@ -1,0 +1,12 @@
+-out
+ -nooutput
+-overwrite
+-in:file:s 1xu1FH_D.pdb
+-in:path ../../tests/make_symmdef_file/inputs
+-parser:protocol parser_script.xml
+-mute protocols.jd2.PDBJobInputter
+-mute core.scoring.etable
+-mute basic.io.database
+-mute core.io
+-mute core.conformation
+-mute core.pack

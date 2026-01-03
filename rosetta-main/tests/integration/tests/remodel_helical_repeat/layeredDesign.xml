@@ -1,0 +1,17 @@
+<ROSETTASCRIPTS>
+<TASKOPERATIONS>
+</TASKOPERATIONS>
+<SCOREFXNS>
+    <ScoreFunction name="sfn_centroid" weights="score3.wts"/>
+</SCOREFXNS>
+<FILTERS>
+</FILTERS>
+<MOVERS>
+    <RemodelMover name="remodel_mover" blueprint="design.blueprint"/>
+</MOVERS>
+<PROTOCOLS>
+    <Add mover_name="remodel_mover"/>
+</PROTOCOLS>
+<OUTPUT scorefxn="sfn_centroid" />
+
+</ROSETTASCRIPTS>

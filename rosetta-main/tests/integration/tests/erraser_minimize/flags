@@ -1,0 +1,10 @@
+-s 1Q9A_cut_ready_set.pdb
+-fasta 1Q9A_cut_ready_set.fasta
+-score::weights stepwise/rna/rna_hires_elec_dens 
+-score:rna_torsion_potential RNA09_based_2012_new 
+-rna:vary_geometry true 
+-rna:erraser:fixed_res A:1 A:4 
+-edensity:mapfile 1Q9A_map.ccp4 
+-edensity:mapreso 2.0 
+-edensity:realign no
+-set_weights cart_bonded 1.0

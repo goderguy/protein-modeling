@@ -1,0 +1,25 @@
+<ROSETTASCRIPTS>
+		<TASKOPERATIONS>
+			<RestrictToRepacking name="restrict"/>
+			<OperateOnCertainResidues name="onlypacksome">
+				<NoResFilter>
+					<ResidueIndexIs indices="10,35,48,57,59"/>
+				</NoResFilter>
+				<PreventRepackingRLT/>
+			</OperateOnCertainResidues> 
+		</TASKOPERATIONS>
+		<SCOREFXNS>
+			<ScoreFunction name="ref2015_cart" weights="ref2015_cart" symmetric="0">
+			</ScoreFunction>
+		</SCOREFXNS>
+		<FILTERS>
+		</FILTERS>
+		<MOVERS>
+			<MinPackMover name="minpack" scorefxn="ref2015_cart" task_operations="restrict,onlypacksome" nonideal="1"/>
+		</MOVERS>
+
+		<PROTOCOLS>
+			<Add mover="minpack"/>
+	   </PROTOCOLS>
+
+</ROSETTASCRIPTS>

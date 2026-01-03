@@ -1,0 +1,12 @@
+-in:file:s inputs/2rh1_C_413.pdb 
+-in:file:native inputs/2rh1_C_413.pdb 
+-in:file:extra_res_fa inputs/CLR.params
+-mp:setup:spanfiles inputs/2rh1_C.span 
+-out:pdb 
+-packing:pack_missing_sidechains false 
+-parser:protocol ligand_dock.xml 
+-nstruct 1 
+-overwrite
+-mute core.util.prof ## dont show timing info
+-mute core.io.database
+-mute protocols.qsar.scoring_grid.GridManager

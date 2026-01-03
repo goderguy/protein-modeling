@@ -1,0 +1,9 @@
+-overwrite
+-nstruct 1
+
+-parser:protocol RBOut_xsd.xml
+-parser:script_vars dbName=test.db
+-s 1AHW_vl_vh.pdb
+
+-parser:script_vars  name=1AHW_vl_vh  template=1AHW_2BRR.ppk_ideal_0001.pdb  
+-out:prefix  1AHW_ 

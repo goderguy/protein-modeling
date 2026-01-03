@@ -1,0 +1,22 @@
+-nstruct 1
+#-params_file bps_rebuild.params
+-fasta bps_rebuild.fasta
+-out:file:silent bps_rebuild.out
+-include_neighbor_base_stacks
+-minimize_rna false
+-native bps_rebuild_srp_domainIV_native_1lnt_RNA.pdb
+-s srp_domainIV_fixed_START1_native_1lnt_RNA.pdb
+-input_res  1-2 7-10 15-16 
+-bps_moves
+-cycles 500
+-output_res_num  3-10 15-22
+-secstruct_general "(((((((( ))))))))"
+#-obligate_pair 2 15    8 9    1 16     3 14    4 13     5 12     6 11   7 10
+#-cutpoint_open 8
+
+# should probably instead inherit chain & residue numbering from 1LNT, which will make cutpoint placement obvious:
+-cut_at_rna_chainbreak
+-superimpose_over_all false
+-jump_library_file 1jj2_RNA_jump_library.dat
+-vall_torsions RICHARDSON_RNA09.torsions
+-score:weights rna/denovo/rna_hires.wts

@@ -1,0 +1,25 @@
+# job inputs
+-s ./inputs/FR02.pdb
+-in:file:native ./inputs/LH_renumbered.pdb
+-out:file:scorefile 3QOS.fasc
+-out:levels protocols.simple_moves.ConstraintSetMover:debug
+-loops:frag_sizes 9 3 1 
+-loops:frag_files inputs/aaFR02_09_05.200_v1_3 inputs/aaFR02_03_05.200_v1_3 none
+
+#how to run antibody mode -- these are the current best-practices
+-antibody:h3_loop_csts_lr
+-antibody:constrain_vlvh_qq
+-antibody:auto_generate_h3_kink_constraint
+-antibody:h3_loop_csts_hr
+
+#more standard settings, for packages used by antibody_H3
+-ex1 
+-ex2 
+-extrachi_cutoff 0
+
+#special flags for benchmarking -- keep the run short and failproof
+-overwrite
+-loops:max_kic_build_attempts 1
+-docking:dock_mcm_first_cycles 1
+-docking:dock_mcm_second_cycles 1
+-run:test_cycles

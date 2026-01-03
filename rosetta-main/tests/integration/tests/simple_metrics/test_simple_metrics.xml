@@ -1,0 +1,52 @@
+<ROSETTASCRIPTS>
+	<SCOREFXNS>
+	</SCOREFXNS>
+	<SIMPLE_METRICS>
+		<TotalEnergyMetric name="total_energy_pre" custom_type="testing"/>
+	</SIMPLE_METRICS>
+	<RESIDUE_SELECTORS>
+		<CDR name="L1" cdrs="L1"/>
+		<CDR name="L3" cdrs="L3" />
+		<Not name="not_L1" selector="L1" />
+		<Not name="not_L3" selector="L3" />
+	</RESIDUE_SELECTORS>
+	<MOVE_MAP_FACTORIES>
+		<MoveMapFactory name="movemap_L1" bb="0" chi="0">
+			<Backbone residue_selector="L1" />
+			<Chi residue_selector="L1" />
+		</MoveMapFactory>
+	</MOVE_MAP_FACTORIES>
+	<SIMPLE_METRICS>
+		<TimingProfileMetric name="timing" />
+		<RMSDMetric name="rmsd" rmsd_type="rmsd_protein_bb_heavy" residue_selector="L1" use_native="1"/>
+		<SasaMetric name="sasa" residue_selector="L1"/>
+		<DihedralDistanceMetric name="dihedral" residue_selector="L1" use_native="1"/>
+
+		<InteractionEnergyMetric name="L3_interactions" residue_selector="L3" residue_selector2="not_L3" custom_type="L1"/>
+		<InteractionEnergyMetric name="L3_fa_rep" residue_selector="L3" residue_selector2="not_L3" scoretypes_only="fa_rep" custom_type="L3_fa_rep"/>
+		<InteractionEnergyMetric name="L3_no_sol" residue_selector="L3" residue_selector2="not_L3" scoretypes_skip="fa_sol,lk_ball_wtd" custom_type="L3_no_sol"/>
+		<SelectedResiduesMetric name="selection" residue_selector="L1" custom_type="PDB"/>
+		<SelectedResiduesMetric name="rosetta_sele" residue_selector="L1" rosetta_numbering="1" custom_type="ROSETTA"/>
+		<SelectedResiduesPyMOLMetric name="pymol_selection" residue_selector="L1" />
+
+		<SequenceMetric name="sequence" residue_selector="L1" />
+		<SequenceSimilarityMetric name="sequenceSim" residue_selector="L1" normalize="true"/>
+		<SecondaryStructureMetric name="ss" residue_selector="L1" />
+		<SequenceRecoveryMetric name="seqrec" residue_selector="L1" use_native="true" />
+		<TotalEnergyMetric name="total_energy" residue_selector="L1" scoretype="fa_atr"/>
+		<CompositeEnergyMetric name="composite_energy" residue_selector="L1" use_native="1"/>
+		<HbondMetric name="hbond" residue_selector="L1" residue_selector2="not_L1" include_self="false"/>
+	</SIMPLE_METRICS>
+	<MOVERS>
+		<MinMover name="min_mover" movemap_factory="movemap_L1" tolerance=".1" /> 
+		<RunSimpleMetrics name="run_metrics1" metrics="sasa,pymol_selection,sequence,ss,total_energy,rosetta_sele,selection,hbond" prefix="m1_" />
+		<RunSimpleMetrics name="run_metrics1.1" metrics="sasa,pymol_selection,sequence,ss,total_energy,rosetta_sele,selection" prefix="m1_" override="1"/>
+		<RunSimpleMetrics name="run_metrics2" metrics="sasa,sequenceSim,ss,total_energy,rmsd,dihedral,composite_energy,seqrec,L3_interactions,L3_no_sol,L3_fa_rep" prefix="m2_" />
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover_name="run_metrics1"/>
+		<Add mover_name="run_metrics1.1"/>
+		<Add mover_name="min_mover" />
+		<Add mover_name="run_metrics2" />
+	</PROTOCOLS>
+</ROSETTASCRIPTS>

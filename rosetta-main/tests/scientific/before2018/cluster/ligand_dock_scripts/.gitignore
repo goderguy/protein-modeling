@@ -1,0 +1,6 @@
+.results.log
+*.out
+*.pyc
+staResult
+output
+.results.yaml

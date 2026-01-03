@@ -1,0 +1,6 @@
+# Configuration for VHH Mutations tools
+# NVIDIA API Key for Boltz-2 structure prediction
+# Get yours at: https://build.nvidia.com
+
+NVIDIA_API_KEY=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
+

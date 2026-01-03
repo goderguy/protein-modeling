@@ -1,0 +1,8 @@
+/ref/
+/new/
+/valgrind/
+/tmp/
+runtime_diffs.txt
+compare_times.pyc
+/tmp/
+run_membrane_itests.py

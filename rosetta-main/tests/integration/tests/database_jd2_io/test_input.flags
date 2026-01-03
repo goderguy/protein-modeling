@@ -1,0 +1,12 @@
+-ignore_unrecognized_res
+-overwrite
+-in
+ -use_database
+ -select_structures_from_database SELECT struct_id, tag FROM structures;
+-inout
+ -dbms:database_name structures.db3
+
+-out:no_nstruct_label
+
+-mute core.conformation
+-mute core.pack

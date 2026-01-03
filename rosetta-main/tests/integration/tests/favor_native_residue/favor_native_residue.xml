@@ -1,0 +1,21 @@
+<ROSETTASCRIPTS>
+        <SCOREFXNS>
+	  <ScoreFunction name="ref" weights="ref2015"/>
+        </SCOREFXNS>
+	<TASKOPERATIONS>
+	  <InitializeFromCommandline name="cmdTask"/>
+	</TASKOPERATIONS>
+        <FILTERS>
+	</FILTERS>
+        <MOVERS>
+	  <FavorNativeResidue name="favor" bonus="0.5"/>
+	  <PackRotamersMover name="pack" scorefxn="ref" task_operations="cmdTask" />
+        </MOVERS>
+        <APPLY_TO_POSE>
+        </APPLY_TO_POSE>
+        <PROTOCOLS>
+	  <Add mover_name="favor"/>
+	  <Add mover_name="pack"/>
+        </PROTOCOLS>
+
+</ROSETTASCRIPTS>

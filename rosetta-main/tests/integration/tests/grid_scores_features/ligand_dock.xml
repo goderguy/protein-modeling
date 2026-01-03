@@ -1,0 +1,24 @@
+<ROSETTASCRIPTS>
+	<SCOREFXNS>
+	</SCOREFXNS>
+	<SCORINGGRIDS>
+		<AtrGrid grid_name="atr" weight="1.0"/>
+	</SCORINGGRIDS>
+	<MOVERS>
+		<StartFrom name="start_from" chain="X">
+			<Coordinates x="-1.731" y="32.589" z="-5.039"/>
+		</StartFrom>
+		<SlideTogether name="slide_together" chains="X"/>
+		<ReportToDB name="features_reporter" database_name="residue_grids.db3" batch_description="Test the Residue Grid Reporter">
+			<ResidueFeatures/>
+			<ResidueConformationFeatures/>
+			<ResidueGridScoresFeatures chain="X"/>
+		</ReportToDB>
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover_name="start_from"/>
+		<Add mover_name="slide_together"/>
+		<Add mover_name="features_reporter"/>
+	</PROTOCOLS>
+
+</ROSETTASCRIPTS>

@@ -1,0 +1,21 @@
+<ROSETTASCRIPTS>
+    <SCOREFXNS>
+        <ScoreFunction name="ref" weights="ref2015"/>
+    </SCOREFXNS>
+    <RESIDUE_SELECTORS>
+        <Unsat name="Unsat" check_acceptors="false" scorefxn="ref" consider_mainchain_only="false" legacy="false" hbond_energy_cutoff="-1.25"/>
+    </RESIDUE_SELECTORS>
+    <TASKOPERATIONS>
+    </TASKOPERATIONS>
+    <FILTERS>
+    </FILTERS>
+    <MOVERS>
+        <MutateResidue name="mutate" residue_selector="Unsat" new_res="CYS" preserve_atom_coords="true"/>
+    </MOVERS>
+    <APPLY_TO_POSE>
+    </APPLY_TO_POSE>
+    <PROTOCOLS>
+        <Add mover="mutate"/>
+    </PROTOCOLS>
+    <OUTPUT />
+</ROSETTASCRIPTS>

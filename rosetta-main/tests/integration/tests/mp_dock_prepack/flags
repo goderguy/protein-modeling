@@ -1,0 +1,9 @@
+-in:file:s input/2knc_tr.pdb
+-mp:setup:spanfiles input/2knc_tr.span
+-docking:partners A_B
+-nstruct 1
+-score:weights mpframework_smooth_fa_2012.wts #for scoring as a membrane protein
+-out:file:fullatom #output in fullatom scorefile
+-mp:scoring:hbond true
+-restore_talaris_behavior
+-restore_lazaridis_imm_behavior true

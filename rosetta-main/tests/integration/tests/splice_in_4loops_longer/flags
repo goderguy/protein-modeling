@@ -1,0 +1,14 @@
+-constant_seed 1
+-nodelay
+-use_input_sc
+-ignore_unrecognized_res
+-overwrite
+-out:file:fullatom
+-pdb_comments true ## this is the mover reades the comments in the input pdb file. The comments contain the pdb segments comprising the input pdb
+
+-s 2BRR.ppk_ideal.pdb
+-parser:protocol add_loops.xml
+-parser:script_vars start_pdb=2BRR.ppk_ideal.pdb source=2BRR.ppk_ideal.pdb 
+
+-TailSegment::refine_cycles 1
+-out:path:score score

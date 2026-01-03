@@ -1,0 +1,21 @@
+#-database <path>
+-s 2B3P_A_min.pdb
+-use_input_sc
+-jd2:no_output
+-ignore_unrecognized_res
+
+#-precompute_ig true
+-surface_residue_cutoff 16
+-include_arg
+#-include_lys
+-refweight_arg -1.98
+#-refweight_lys -1.65
+-dont_mutate_glyprocys true
+-dont_mutate_correct_charge true
+-dont_mutate_hbonded_sidechains true
+-nstruct 1
+-compare_residue_energies_all false
+-compare_residue_energies_mut true
+
+-resfile resfile
+-out:path outpath1

@@ -1,0 +1,11 @@
+# doug_dock_design_min_mod2_cal_cal command file
+
+cd %(workdir)s
+
+[ -x %(bin)s/doug_dock_design_min_mod2_cal_cal.%(binext)s ] || exit 1
+
+%(bin)s/doug_dock_design_min_mod2_cal_cal.%(binext)s %(additional_flags)s @flags -database %(database)s -testing:INTEGRATION_TEST  2>&1 \
+    | egrep -vf ../../ignore_list \
+    > log
+
+test "${PIPESTATUS[0]}" != '0' && exit 1 || true

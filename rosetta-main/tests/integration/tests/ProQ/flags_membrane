@@ -1,0 +1,6 @@
+-in:file:s inputs/1e12A_0001.pdb
+-ProQ:basename inputs/1e12A_0001.pdb
+-score:weights inputs/ProQM.wts
+-out:file:scorefile 1e12A_0001.scorefile.ProQM
+-ProQ:membrane T
+-mute core.io.database

@@ -1,0 +1,15 @@
+
+-include_sugars
+-write_pdb_link_records
+
+-ex1
+-ex2
+
+-s input/9_mer_linear_glycan_test.pdb input/alpha-L-Fucp-1to6-D-GlcpNAc.pdb
+-glycan_sampler_rounds 15
+-overwrite
+
+-nstruct 10
+
+-seed_ensemble_weights_file test_weights.txt
+

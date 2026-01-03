@@ -1,0 +1,25 @@
+# ICM Browser Script for 3E12_boltz2
+# Load and visualize VHH structure
+
+# Read the PDB file
+read pdb "3E12_boltz2.pdb"
+
+# Display as ribbon/cartoon
+display ribbon
+
+# Color by secondary structure
+color ribbon secondaryStructure
+
+# If pLDDT scores are in B-factor, you can color by confidence:
+# color ribbon bFactor
+
+# Center and zoom
+center
+zoom 1.5
+
+# Show surface (optional)
+# display surface
+# make surface transparent=0.5
+
+print "Structure loaded: 3E12_boltz2.pdb"
+print "Residues: Use 'display' commands to modify visualization"

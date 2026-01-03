@@ -1,0 +1,16 @@
+-fasta RNAPZ11_notag.fasta 
+-secstruct_file RNAPZ11.secstruct 
+-working_res 14-25 30-40 
+-s H2.pdb H4.pdb 
+-rna:denovo:fixed_stems 
+-native example1.pdb 
+-chain_connection SET1 17 SET2 19-22 34-37  
+-out:file:silent run3_connectU40.out  
+-include_neighbor_base_stacks  
+-minimize_rna true
+-nstruct 1
+-cycles 50
+-bps_moves false
+-jump_library_file 1jj2_RNA_jump_library.dat
+-vall_torsions RICHARDSON_RNA09.torsions
+-score:weights rna/denovo/rna_hires.wts

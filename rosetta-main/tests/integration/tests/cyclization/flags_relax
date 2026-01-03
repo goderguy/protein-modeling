@@ -1,0 +1,7 @@
+-s 1e68_link.pdb
+
+-write_pdb_link_records
+-constraints_from_link_records
+-cst_weight 1
+
+-out:suffix _relax

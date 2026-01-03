@@ -1,0 +1,16 @@
+-nstruct 2
+-cycles 200
+-secstruct_file MS2_secstruct.txt
+-fasta MS2_fasta.txt
+-out:file:silent MS2_remodel.out 
+-minimize_rna true
+-s MS2_protein.pdb
+-ignore_zero_occupancy false
+-rna:denovo:refine_native true 
+-denovo:use_legacy_job_distributor true
+-native center_0_r10_complex.pdb
+-superimpose_over_all false
+-rnp_high_res_cycles 0
+-bps_moves false
+-jump_library_file 1jj2_RNA_jump_library.dat
+-vall_torsions RICHARDSON_RNA09.torsions

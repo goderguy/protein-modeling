@@ -1,0 +1,41 @@
+<ROSETTASCRIPTS>
+	<TASKOPERATIONS>
+		<InitializeFromCommandline name="init"/>
+		<NoRepackDisulfides name="noRepackDisulfs"/>
+ 		<RestrictToRepacking name="rtr" />
+
+	</TASKOPERATIONS>
+	<SCOREFXNS>
+	
+			<ScoreFunction name="talaris_cal" weights="ref2015">
+			<Reweight scoretype="coordinate_constraint" weight="10"/>
+			<Reweight scoretype="dihedral_constraint" weight="1"/>
+			<Reweight scoretype="res_type_constraint" weight="0.5"/>
+			<Reweight scoretype="chainbreak" weight="1"/>
+		</ScoreFunction>
+
+	</SCOREFXNS>
+	<FILTERS>
+	</FILTERS>
+	<MOVERS>
+			
+		
+
+	<SpliceInAntibody name="insert_L1_L2" torsion_database="db"  scorefxn="talaris_cal" repack_shell="1" design_shell="1" template_file="%%start_pdb%%" task_operations="init,rtr" debug="0"  min_seg="1" database_pdb_entry="1KCVL" segment="L1_L2"/> 
+<SpliceInAntibody name="insert_H1_H2" torsion_database="db"  scorefxn="talaris_cal" repack_shell="1" design_shell="1" template_file="%%start_pdb%%" task_operations="init,rtr" debug="0"  min_seg="1" database_pdb_entry="4LMQH" segment="H1_H2"/> 
+<SpliceInAntibody name="insert_H3" torsion_database="db"  scorefxn="talaris_cal" repack_shell="1" design_shell="1" template_file="%%start_pdb%%" task_operations="init,rtr" debug="0"  min_seg="1" database_pdb_entry="4KUCH" segment="H3"/> 
+<SpliceInAntibody name="insert_L3" torsion_database="db"  scorefxn="talaris_cal" repack_shell="1" design_shell="1" template_file="%%start_pdb%%" task_operations="init,rtr" debug="0"  min_seg="1" database_pdb_entry="1G7HA" segment="L3"/> 
+
+		<RBIn name="rb_transform" rigid_body_dbase="rb.db" from_entry="1" to_entry="750" randomize="true"/>
+		
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover="rb_transform"/>
+		<Add mover="insert_L1_L2"/> 
+		<Add mover="insert_L3"/>
+		<Add mover="insert_H1_H2"/>
+		<Add mover="insert_H3"/>
+
+	</PROTOCOLS>
+
+</ROSETTASCRIPTS>

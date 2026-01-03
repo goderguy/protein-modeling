@@ -1,0 +1,11 @@
+-s 1e68.pdb
+#_link.pdb
+
+-cyclization::chains_to_cyclize 1
+-cyclization::num_min_rebuild 10
+-cyclization::add_constraints true
+
+-out:suffix _cyclize
+
+#Temporarily added by VKM since this is one of the integration tests showing instability on the test server.  Delete the following later:
+-out:level 500

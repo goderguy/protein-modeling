@@ -1,0 +1,29 @@
+# change to working directory
+cd %(workdir)s
+
+# check to see if executable exits
+ [ -x %(bin)s/MakeRotLib.%(binext)s ] || exit 1
+
+# run with norvaline flags
+%(bin)s/MakeRotLib.%(binext)s %(additional_flags)s @flags_nvl -database %(database)s -testing:INTEGRATION_TEST  2>&1 \
+     | egrep -vf ../../ignore_list \
+     > log_nvl
+
+# test to see if exe terminated abnormaly
+test "${PIPESTATUS[0]}" != '0' && exit 1 || true
+
+# run with Nspe flags
+%(bin)s/MakeRotLib.%(binext)s %(additional_flags)s @flags_601 -database %(database)s -testing:INTEGRATION_TEST  2>&1 \
+     | egrep -vf ../../ignore_list \
+     > log_601
+
+# test to see if exe terminated abnormaly
+test "${PIPESTATUS[0]}" != '0' && exit 1 || true
+
+# run with beta-proline flags
+%(bin)s/MakeRotLib.%(binext)s %(additional_flags)s @flags_b3p -database %(database)s -testing:INTEGRATION_TEST  2>&1 \
+     | egrep -vf ../../ignore_list \
+     > log_b3p
+
+# test to see if exe terminated abnormaly
+test "${PIPESTATUS[0]}" != '0' && exit 1 || true

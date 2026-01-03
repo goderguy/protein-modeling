@@ -1,0 +1,31 @@
+#-database /ifs1/home/smlewis/minirosetta_database
+#-options::user
+#-show_accessed_options
+#-run::version
+
+-s complex_readytail_final_nozn.pdb.gz
+
+#-ex1
+#-ex2
+-use_input_sc
+-packing::repack_only
+
+-run::min_type dfpmin_armijo_nonmonotone
+#-in::file::frag3 complex_readytail_final_nozn_fragset3mer.gz #frags are too big to include w/mini
+
+#local
+-FloppyTail:flexible_start_resnum 180
+#-FloppyTail:flexible_stop_resnum 
+-FloppyTail:flexible_chain C
+-FloppyTail:short_tail:short_tail_off 0
+-FloppyTail:short_tail:short_tail_fraction 1.0
+-FloppyTail:shear_on .33333333333333333333
+
+-FloppyTail::refine_repack_cycles 30
+-FloppyTail::perturb_cycles 1000
+-FloppyTail::refine_cycles 100
+-nstruct 20
+
+-unmute core.util.prof
+
+-out::prefix output/

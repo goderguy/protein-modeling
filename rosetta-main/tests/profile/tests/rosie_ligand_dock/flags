@@ -1,0 +1,26 @@
+-parser:protocol ligand_docking.xml
+-scorefile output/dock.sc
+-multiple_processes_writing_to_one_directory
+-in
+    -ignore_unrecognized_res
+    -file
+        -s 'protein.pdb LG.pdb'
+-out
+ -prefix output/
+-run
+    -ignore_zero_occupancy false
+-chemical
+    -override_rsd_type_limit
+-qsar
+    -max_grid_cache_size 1
+-jd2
+    -delete_old_poses
+-nstruct 25
+-out
+    -pdb
+-mistakes
+    -restore_pre_talaris_2013_behavior
+-score:analytic_etable_evaluation true
+-ex1
+-ex2
+-extra_res_fa LG.params

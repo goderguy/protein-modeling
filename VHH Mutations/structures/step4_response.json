@@ -1,0 +1,61 @@
+{
+  "structures": [
+    {
+      "length": 178401,
+      "format": "mmcif"
+    }
+  ],
+  "metrics": {
+    "total_time_seconds": 3.1191792832687497,
+    "input_preparation_time_seconds": 0.09301912970840931,
+    "dataloader_setup_time_seconds": 0.0005172053351998329,
+    "model_inference_time_seconds": 3.0085899475961924,
+    "postprocessing_time_seconds": 0.012874528765678406,
+    "affinity_prediction_time_seconds": 0.0,
+    "response_construction_time_seconds": 0.0
+  },
+  "confidence_scores": [
+    0.7003704905509949
+  ],
+  "affinities": {},
+  "ptm_scores": [
+    0.6196220517158508
+  ],
+  "iptm_scores": [
+    0.4635235071182251
+  ],
+  "ligand_iptm_scores": [
+    0.0
+  ],
+  "protein_iptm_scores": [
+    0.4635235071182251
+  ],
+  "complex_plddt_scores": [
+    0.7595822215080261
+  ],
+  "complex_iplddt_scores": [
+    0.7160936594009399
+  ],
+  "complex_pde_scores": [
+    1.1191442012786865
+  ],
+  "complex_ipde_scores": [
+    6.94007682800293
+  ],
+  "chains_ptm_scores": [
+    0.6667969226837158,
+    0.9762110710144043
+  ],
+  "pair_chains_iptm_scores": [
+    {
+      "0": {
+        "0": 0.6667969226837158,
+        "1": 0.3485774099826813
+      },
+      "1": {
+        "0": 0.4635235071182251,
+        "1": 0.9762110710144043
+      }
+    }
+  ]
+}

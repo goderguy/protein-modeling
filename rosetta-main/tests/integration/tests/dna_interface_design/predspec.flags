@@ -1,0 +1,20 @@
+-in:ignore_unrecognized_res
+-file:s msoleft.pdb
+-score:weights dna
+-use_input_sc
+-ex1
+-ex2
+-ex2:operate
+-ex3
+-ex3:operate
+-ex4
+-ex4:operate
+-extrachi_cutoff 1
+-sparse_pdb_output
+-adducts dna_major_groove_water
+-out:levels all:warning protocols.dna.RestrictDesignToProteinDNAInterface:info protocols.dna.DnaInterfacePacker:info protocols.dna.Specificity:info apps:info protocols.loops:info core.io.pdb:info
+-jd2:dd_parser
+-parser:protocol predspec.script
+-overwrite
+-out:prefix predspec_
+-exclude_patches patches/carbohydrates/2-amination.txt patches/carbohydrates/2-branch.txt patches/carbohydrates/3-amination.txt patches/carbohydrates/3-branch.txt patches/carbohydrates/3-methylation.txt patches/carbohydrates/5-acetylation.txt patches/carbohydrates/6-branch.txt patches/carbohydrates/branch_lower_term.txt patches/carbohydrates/cutpoint_lower.txt patches/carbohydrates/cutpoint_upper.txt patches/carbohydrates/lower_terminus.txt patches/carbohydrates/Me_glycoside.txt patches/carbohydrates/N-acetyl-2-amination.txt patches/carbohydrates/N-linked_glycosylation.txt patches/carbohydrates/upper_terminus.txt patches/branching/aryl-C-conjugated.txt patches/branching/aryl-O-conjugated.txt patches/branching/C-terminal_conjugation.txt patches/branching/N-linked_conjugation.txt patches/branching/O-linked_conjugation.txt patches/branching/phg_cd1_conjugation.txt patches/branching/phg_cd2_conjugation.txt patches/branching/S-linked_conjugation.txt patches/branching/sidechain_carboxyl_conjugation.txt patches/branching/sidechain_electrophile_conjugation.txt patches/NtermConnect.txt patches/CtermConnect.txt patches/oop_post.txt patches/oop_pre.txt patches/hbs_post.txt patches/hbs_pre.txt patches/a3b_hbs_post.txt patches/a3b_hbs_pre.txt

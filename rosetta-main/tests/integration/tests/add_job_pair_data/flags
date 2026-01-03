@@ -1,0 +1,8 @@
+-run
+ -no_scorefile
+-in
+ -file
+  -s 1ubi.pdb.gz
+-out
+ -pdb
+-parser:protocol add_data.xml

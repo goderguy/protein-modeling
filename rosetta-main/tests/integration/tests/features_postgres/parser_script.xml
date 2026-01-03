@@ -1,0 +1,64 @@
+<ROSETTASCRIPTS>
+	<SCOREFXNS>
+		<ScoreFunction name="s" weights="score12_w_corrections">
+			<Set decompose_bb_hb_into_pair_energies="1"/>
+		</ScoreFunction>	
+	</SCOREFXNS>
+	<TASKOPERATIONS>
+		<ReadResfileFromDB name="all" database_name="resfiles.db3" database_mode="sqlite3" database_table="resfiles"/>
+	</TASKOPERATIONS>
+	<MOVERS>
+		<SavePoseMover name="init_struct" reference_name="init_struct"/>
+		<ReportToDB name="features_reporter" database_name="rosetta_tests" batch_description="Test the whole feature generation code stack." task_operations="all">
+			Meta
+			<PoseCommentsFeatures/>
+
+			Chemical
+			<AtomTypesFeatures/>
+
+			One-Body
+			<ResidueFeatures/>
+			<BetaTurnDetectionFeatures/>
+			<ProteinBackboneTorsionAngleFeatures/>
+			<ProteinResidueConformationFeatures/>
+			<ResidueBurialFeatures/>
+			<ResidueSecondaryStructureFeatures/>
+
+			Two-Body
+			<HBondFeatures scorefxn="s" definition_type="AHdist" definition_threshold="1.8"/>
+			<ChargeChargeFeatures/>
+			<LoopAnchorFeatures min_loop_length="5" max_loop_length="7"/>
+			<OrbitalsFeatures/>
+			<ProteinBackboneAtomAtomPairFeatures/>
+			<SaltBridgeFeatures/>
+
+			Multi-Body
+            		<GeometricSolvationFeatures/>
+			<SecondaryStructureSegmentFeatures/>
+			<HelixBundleFeatures/>
+			<PairFeatures/>
+			<PoseConformationFeatures/>
+			<RadiusOfGyrationFeatures/>
+
+			Multi-Structure
+			<ProteinRMSDFeatures reference_name="init_struct"/>
+			<RotamerRecoveryFeatures scorefxn="s" protocol="RRProtocolRTMin" comparer="RRComparerAutomorphicRMSD"/>
+
+			Energy-Function
+			feature name=HBondParameterFeatures scorefxn=s/>       //Currently Broken in Postgres
+			feature name=ScoreTypeFeatures/>                       //commented out to reduce integration test noise
+			feature name=ResidueScoresFeatures scorefxn=s/>        //commented out to reduce integration test noise
+			feature name=ResidueTotalScoresFeatures scorefxn=s/>   //commented out to reduce integration test noise
+			feature name=ScoreFunctionFeatures scorefxn=s/>        //commented out to reduce integration test noise
+
+			Experimental
+			<PdbDataFeatures/>
+
+    </ReportToDB>
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover_name="init_struct"/>
+		<Add mover_name="features_reporter"/>
+	</PROTOCOLS>
+
+</ROSETTASCRIPTS>

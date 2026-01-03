@@ -1,0 +1,20 @@
+# job inputs
+-s ./inputs/FR02_H.pdb
+-in:file:native ./inputs/H_renumbered.pdb
+-out:file:scorefile 3QOS_H.fasc
+-out:levels protocols.simple_moves.ConstraintSetMover:debug
+
+-antibody:h3_loop_csts_lr
+-antibody:h3_loop_csts_hr
+-antibody:auto_generate_h3_kink_constraint
+
+#more standard settings, for packages used by antibody_H3
+-ex1 
+-ex2 
+-extrachi_cutoff 0
+
+#special flags for benchmarking -- keep the run short and failproof
+-overwrite
+-loops:max_kic_build_attempts 1
+-run:test_cycles
+

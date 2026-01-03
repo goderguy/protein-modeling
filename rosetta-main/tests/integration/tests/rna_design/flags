@@ -1,0 +1,8 @@
+-s chunk001_uucg_RNA.pdb
+-out:nstruct 3
+-ex1:level 4
+-dump
+-score:weights rna/denovo/rna_hires.wts
+-mute core.io.database
+-resfile design.res
+-extra_base_type_file rna_types

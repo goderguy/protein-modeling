@@ -1,0 +1,8 @@
+-in
+ -file
+  -extra_res_fa inputs/7cpa.params inputs/ZNx.params
+
+-ligand_import:params_database_name ligand_parameters.db3
+
+-mute core.util.prof ## dont show timing info
+-mute core.io.database

@@ -1,0 +1,15 @@
+-s noloop_mini_1alc_H.pdb
+-fasta mini_1alc.fasta 
+-native mini_1alc.pdb 
+-score:weights stepwise/protein/protein_res_level_energy.wts
+-silent swm_prepack.out
+-out:overwrite
+-preminimize
+-enumerate
+-use_legacy_stepwise_job_distributor true
+-num_random_samples 20
+-allow_virtual_side_chains
+-protein_prepack
+-atr_rep_screen
+-rmsd_screen 1.0
+-superimpose_over_all false
